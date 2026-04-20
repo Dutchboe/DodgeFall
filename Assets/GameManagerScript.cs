@@ -9,6 +9,8 @@ public class GameManagerScript : MonoBehaviour
     public TextMeshProUGUI scoreText;
     public float score = 0;
 
+    public GameObject GameOverPanel;
+
     void Awake()
     {
         instance = this;
@@ -19,7 +21,7 @@ public class GameManagerScript : MonoBehaviour
         if (isGameOver) return;
 
         isGameOver = true;
-        Debug.Log("Game Over");
+        GameOverPanel.SetActive(true);
         Time.timeScale = 0f;
     }
 
@@ -28,11 +30,15 @@ public class GameManagerScript : MonoBehaviour
         Time.timeScale = 1f;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
+    public void Quit()
+    {
+        Application.Quit();
+    }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()    
     {
-        
+        GameOverPanel.SetActive(false);
     }
 
     // Update is called once per frame
@@ -42,11 +48,6 @@ public class GameManagerScript : MonoBehaviour
         {
             score += Time.deltaTime;
             scoreText.text = "Score: " + Mathf.FloorToInt(score);
-        }
-
-        if (isGameOver)
-        {
-            Restart();
         }
     }
 }

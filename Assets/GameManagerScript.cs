@@ -1,10 +1,13 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class GameManagerScript : MonoBehaviour
 {
     public static GameManagerScript instance;
     public bool isGameOver = false;
+    public TextMeshProUGUI scoreText;
+    public float score = 0;
 
     void Awake()
     {
@@ -35,6 +38,10 @@ public class GameManagerScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+        if (!isGameOver)
+        {
+            score += Time.deltaTime;
+            scoreText.text = "Score: " + Mathf.FloorToInt(score);
+        }
     }
 }

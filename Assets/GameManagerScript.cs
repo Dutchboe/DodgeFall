@@ -10,6 +10,7 @@ public class GameManagerScript : MonoBehaviour
     public float score = 0;
 
     public GameObject GameOverPanel;
+    public TextMeshProUGUI finalScoreText;
 
     void Awake()
     {
@@ -22,6 +23,8 @@ public class GameManagerScript : MonoBehaviour
 
         isGameOver = true;
         GameOverPanel.SetActive(true);
+        finalScoreText.text = "Score: " + Mathf.FloorToInt(score);
+        finalScoreText.gameObject.SetActive(true);
         Time.timeScale = 0f;
     }
 
@@ -39,6 +42,7 @@ public class GameManagerScript : MonoBehaviour
     void Start()    
     {
         GameOverPanel.SetActive(false);
+        finalScoreText.gameObject.SetActive(false);
     }
 
     // Update is called once per frame

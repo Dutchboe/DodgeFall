@@ -575,7 +575,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManagerScript
   isGameOver: 0
-  scoreText: {fileID: 0}
+  scoreText: {fileID: 435721238}
   score: 0
 --- !u!4 &739533008
 Transform:
@@ -707,7 +707,7 @@ GameObject:
   - component: {fileID: 1111463683}
   m_Layer: 0
   m_Name: Ground
-  m_TagString: Untagged
+  m_TagString: Ground
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -878,6 +878,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SpawnerScript
   objectPrefab: {fileID: 6730133754143835469, guid: d3fe19687fb053e458572a3cc8f3b6a7, type: 3}
   spawnRate: 1.5
+  minSpawnRate: 0.2
+  difficultScaler: 0.05
   xRange: 9.96
 --- !u!1 &1494647654
 GameObject:
@@ -1022,7 +1024,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.59748423, g: 0.59748423, b: 0.59748423, a: 1}
+  m_Color: {r: 0.7484276, g: 0.36009246, b: 0.36009246, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

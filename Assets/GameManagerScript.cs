@@ -43,5 +43,10 @@ public class GameManagerScript : MonoBehaviour
             score += Time.deltaTime;
             scoreText.text = "Score: " + Mathf.FloorToInt(score);
         }
+
+        if (isGameOver)
+        {
+            Restart();
+        }
     }
 }
